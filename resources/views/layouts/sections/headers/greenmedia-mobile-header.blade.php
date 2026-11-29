@@ -197,8 +197,8 @@
             margin: 9px 10px;
             background: #e5ede6;
         }
-        .gm-mh-link.gm-mh-tv-link .gm-mh-link-icon { color: #ec8b00; }
-        .gm-mh-link.gm-mh-tv-link.is-active .gm-mh-link-icon { color: #fff; }
+        .gm-mh-link.gm-mh-articles-link .gm-mh-link-icon { color: #ec8b00; }
+        .gm-mh-link.gm-mh-articles-link.is-active .gm-mh-link-icon { color: #fff; }
     }
 
     @media (max-width: 359px) {
@@ -255,7 +255,7 @@
 
 <header class="gm-mobile-header" id="gm-mobile-header" aria-label="En-tête Green Media Africa sur téléphone">
     <div class="gm-mh-toolbar">
-        <a class="gm-mh-brand" href="{{ route('visitors.home') }}" aria-label="Green Media Africa, accueil">
+        <a class="gm-mh-brand" href="{{ url('/') }}" aria-label="Green Media Africa, accueil">
             <img src="{{ url('hphx/img/greenmedia mise jour.png') }}" alt="Green Media Africa">
         </a>
         <div class="gm-mh-actions">
@@ -283,11 +283,20 @@
     <nav id="gm-mh-panel" class="gm-mh-panel" aria-label="Navigation mobile Green Media" hidden>
         <ul class="gm-mh-list">
             <li>
-                <a class="gm-mh-link {{ request()->routeIs('visitors.home') ? 'is-active' : '' }}"
-                   href="{{ route('visitors.home') }}"
-                   @if(request()->routeIs('visitors.home')) aria-current="page" @endif>
+                <a class="gm-mh-link {{ request()->is('home') ? 'is-active' : '' }}"
+                   href="{{ url('/home') }}"
+                   @if(request()->is('home')) aria-current="page" @endif>
                     <span class="gm-mh-link-icon"><i class="fa-solid fa-house" aria-hidden="true"></i></span>
                     <span class="gm-mh-link-label">Accueil</span>
+                    <i class="fa-solid fa-chevron-right gm-mh-link-chevron" aria-hidden="true"></i>
+                </a>
+            </li>
+            <li>
+                <a class="gm-mh-link {{ request()->is('/') ? 'is-active' : '' }}"
+                   href="{{ url('/') }}"
+                   @if(request()->is('/')) aria-current="page" @endif>
+                    <span class="gm-mh-link-icon"><i class="fa-solid fa-newspaper" aria-hidden="true"></i></span>
+                    <span class="gm-mh-link-label">La Une</span>
                     <i class="fa-solid fa-chevron-right gm-mh-link-chevron" aria-hidden="true"></i>
                 </a>
             </li>
@@ -315,11 +324,11 @@
         <div class="gm-mh-divider" role="separator"></div>
         <ul class="gm-mh-list">
             <li>
-                <a class="gm-mh-link gm-mh-tv-link {{ request()->routeIs('visitors.allvideos', 'visitors.showvideo') ? 'is-active' : '' }}"
+                <a class="gm-mh-link gm-mh-articles-link {{ (request()->is('green-media-africa-tv') || request()->routeIs('visitors.showvideo')) ? 'is-active' : '' }}"
                    href="{{ route('visitors.allvideos') }}"
-                   @if(request()->routeIs('visitors.allvideos', 'visitors.showvideo')) aria-current="page" @endif>
-                    <span class="gm-mh-link-icon"><i class="fa-solid fa-tv" aria-hidden="true"></i></span>
-                    <span class="gm-mh-link-label">Green Media TV</span>
+                   @if((request()->is('green-media-africa-tv') || request()->routeIs('visitors.showvideo'))) aria-current="page" @endif>
+                    <span class="gm-mh-link-icon"><img src="{{ url('hphx/img/plume_2.png') }}" alt="" style="width:26px;height:26px;object-fit:contain;" aria-hidden="true"></span>
+                    <span class="gm-mh-link-label">Articles</span>
                     <i class="fa-solid fa-chevron-right gm-mh-link-chevron" aria-hidden="true"></i>
                 </a>
             </li>
