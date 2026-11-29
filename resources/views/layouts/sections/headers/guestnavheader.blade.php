@@ -629,19 +629,19 @@
     </div>
 
 
-    {{-- Rubriques principales affichées sans clic, en défilement tactile sous le logo --}}
-    <nav class="gm-mh-category-ribbon" aria-label="Rubriques principales, défilement horizontal">
+    {{-- / et /home : page TV ; /green-media-africa-tv : articles, selon les routes inversées --}}
+    <nav class="gm-mh-category-ribbon" aria-label="Accueil, articles et rubriques principales, défilement horizontal">
         <div id="gm-mh-category-track" class="gm-mh-category-track" tabindex="0">
-            <a class="gm-mh-category-chip {{ request()->is('/') ? 'is-active' : '' }}"
-               href="{{ url('/') }}" @if(request()->is('/')) aria-current="page" @endif>La Une</a>
+            <a class="gm-mh-category-chip {{ (request()->is('/') || request()->is('home')) ? 'is-active' : '' }}"
+               href="{{ url('/') }}" @if(request()->is('/') || request()->is('home')) aria-current="page" @endif>Accueil TV</a>
+            <a class="gm-mh-category-chip {{ request()->is('green-media-africa-tv') ? 'is-active' : '' }}"
+               href="{{ route('visitors.allvideos') }}" @if(request()->is('green-media-africa-tv')) aria-current="page" @endif>Articles</a>
             @foreach($gmMhMainRubriques as $gmMhTab)
                 @php $gmMhTabActive = request()->route('rub') === $gmMhTab['slug']; @endphp
                 <a class="gm-mh-category-chip {{ $gmMhTabActive ? 'is-active' : '' }}"
                    href="{{ route('visitors.allactus', ['rub' => $gmMhTab['slug']]) }}"
                    @if($gmMhTabActive) aria-current="page" @endif>{{ $gmMhTab['label'] }}</a>
             @endforeach
-            <a class="gm-mh-category-chip {{ request()->is('green-media-africa-tv') ? 'is-active' : '' }}"
-               href="{{ route('visitors.allvideos') }}" @if(request()->is('green-media-africa-tv')) aria-current="page" @endif>Articles</a>
         </div>
     </nav>
     <div id="gm-mh-search-form" class="gm-mh-search-form" hidden>
@@ -656,20 +656,20 @@
     <nav id="gm-mh-panel" class="gm-mh-panel" aria-label="Navigation mobile Green Media" hidden>
         <ul class="gm-mh-list">
             <li>
-                <a class="gm-mh-link {{ request()->is('home') ? 'is-active' : '' }}"
-                   href="{{ url('/home') }}"
-                   @if(request()->is('home')) aria-current="page" @endif>
-                    <span class="gm-mh-link-icon"><i class="fa-solid fa-house" aria-hidden="true"></i></span>
-                    <span class="gm-mh-link-label">Accueil</span>
+                <a class="gm-mh-link {{ (request()->is('/') || request()->is('home')) ? 'is-active' : '' }}"
+                   href="{{ url('/') }}"
+                   @if(request()->is('/') || request()->is('home')) aria-current="page" @endif>
+                    <span class="gm-mh-link-icon"><i class="fa-solid fa-tv" aria-hidden="true"></i></span>
+                    <span class="gm-mh-link-label">Accueil TV</span>
                     <i class="fa-solid fa-chevron-right gm-mh-link-chevron" aria-hidden="true"></i>
                 </a>
             </li>
             <li>
-                <a class="gm-mh-link {{ request()->is('/') ? 'is-active' : '' }}"
-                   href="{{ url('/') }}"
-                   @if(request()->is('/')) aria-current="page" @endif>
-                    <span class="gm-mh-link-icon"><i class="fa-solid fa-newspaper" aria-hidden="true"></i></span>
-                    <span class="gm-mh-link-label">La Une</span>
+                <a class="gm-mh-link gm-mh-articles-link {{ request()->is('green-media-africa-tv') ? 'is-active' : '' }}"
+                   href="{{ route('visitors.allvideos') }}"
+                   @if(request()->is('green-media-africa-tv')) aria-current="page" @endif>
+                    <span class="gm-mh-link-icon"><img src="{{ url('hphx/img/plume_2.png') }}" alt="" style="width:26px;height:26px;object-fit:contain;"></span>
+                    <span class="gm-mh-link-label">Articles</span>
                     <i class="fa-solid fa-chevron-right gm-mh-link-chevron" aria-hidden="true"></i>
                 </a>
             </li>
@@ -695,18 +695,6 @@
             @endforeach
         </ul>
         <p class="gm-mh-no-results" id="gm-mh-no-results" hidden>Aucune rubrique correspondante.</p>
-        <div class="gm-mh-divider" role="separator"></div>
-        <ul class="gm-mh-list">
-            <li>
-                <a class="gm-mh-link gm-mh-articles-link {{ (request()->is('green-media-africa-tv') || request()->routeIs('visitors.showvideo')) ? 'is-active' : '' }}"
-                   href="{{ route('visitors.allvideos') }}"
-                   @if((request()->is('green-media-africa-tv') || request()->routeIs('visitors.showvideo'))) aria-current="page" @endif>
-                    <span class="gm-mh-link-icon"><img src="{{ url('hphx/img/plume_2.png') }}" alt="" style="width:26px;height:26px;object-fit:contain;" aria-hidden="true"></span>
-                    <span class="gm-mh-link-label">Articles</span>
-                    <i class="fa-solid fa-chevron-right gm-mh-link-chevron" aria-hidden="true"></i>
-                </a>
-            </li>
-        </ul>
     </nav>
 </header>
 
