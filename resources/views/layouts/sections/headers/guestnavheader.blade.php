@@ -339,6 +339,8 @@
 
     });
 </script>
+@include('layouts.sections.headers.greenmedia-mobile-header')
+
 <header class="primary" style="position: relative !important; z-index: 999; margin-bottom: 0 !important;">
     <div class="d-sm-none firstbar" style="margin: 0;  padding: 0; padding-top: 10px; padding-bottom: 10px; background-image: url({{url('hphx/img/cacao-banniere-3.jpg')}}) !important; background-size: cover; background-repeat: no-repeat;">
         <div class="container" style="">
