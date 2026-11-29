@@ -201,7 +201,6 @@ Route::controller(GuestController::class)->group(function(){
     
     Route::get('/contact', 'vcontact')->name('visitors.contact');
     //  
-    Route::get('/recherche', 'vsrch')->name('visitors.search');
     Route::get('/allarticles/','vallactus')->name('visitors.allactusz');
     // 
     Route::get('/actuworld/','vallwactus')->name('visitors.allwactus');
