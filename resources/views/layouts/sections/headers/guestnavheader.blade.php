@@ -352,7 +352,7 @@
                         <a href="{{url('/')}}">
                             <img src="{{url('hphx/img/logo 3_0.png')}}" alt="Green Media Africa" style="width: 70%; margin: 0; padding: 0;">
                         </a>
-                    </div>                      
+                    </div>                     
                 </div>
 
             </div>
