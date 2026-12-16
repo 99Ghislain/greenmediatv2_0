@@ -17,55 +17,8 @@
     <meta charset="utf-8">
 		<meta http-equiv="X-UA-Compatible" content="IE=edge">
 		<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
-		<meta name="author" content="Phoenix Multimédia & Pro">
-		<meta name="keyword" content="Actualité, Buzz, People, Agriculture et News">
-
-        {{-- ========================================================== --}}
-        {{-- BLOC OPEN GRAPH UNIQUE ET PROPRE (SANS DOUBLONS)          --}}
-        {{-- ========================================================== --}}
-        <meta property="og:url" content="{{ url()->current() }}">
-
-        {{-- CAS 1 : SI C'EST UN ARTICLE ($hcart) --}}
-        @if(isset($hcart) && count($hcart) > 0)
-            <meta property="og:type" content="article">
-            <meta property="og:title" content="{{ $hcart[0]->title_article }}">
-            <meta property="og:description" content="{{ isset($hcart[0]->desc_article) ? strip_tags(Str::limit($hcart[0]->desc_article, 150)) : 'Lire cet article sur Green Media TV' }}">
-            @if(!empty($hcart[0]->image_article))
-                <meta property="og:image" content="{{ asset('hphx/img/'.$hcart[0]->image_article) }}">
-            @else
-                <meta property="og:image" content="{{ asset('assets/img/short-logo-green-media-white.png') }}">
-            @endif
-
-        {{-- CAS 2 : SI C'EST UNE VIDÉO ($video) --}}
-        @elseif(isset($video))
-            <meta property="og:type" content="video.other">
-            <meta property="og:title" content="{{ formatTitle($video->title_video) }}">
-            <meta property="og:description" content="{{ isset($video->desc_video) ? strip_tags(Str::limit($video->desc_video, 150)) : 'Regardez ce reportage sur Green Media TV.' }}">
-            @if(!empty($video->image_video))
-                <meta property="og:image" content="{{ asset('hphx/img/' . $video->image_video) }}">
-            @else
-                <meta property="og:image" content="{{ asset('assets/img/short-logo-green-media-white.png') }}">
-            @endif
-
-        {{-- CAS 3 : SI $elmshared EST UTILISÉ --}}
-        @elseif(isset($elmshared) && !empty($elmshared))
-            <meta property="og:type" content="website">
-            <meta property="og:title" content="{{ $elmshared[0] }}">
-            <meta property="og:description" content="{{ $elmshared[1] }}">
-            <meta property="og:image" content="{{ isset($elmshared[2]) ? url('hphx/img/'.$elmshared[2]) : url('hphx/img/short-logo-green-media-white.png') }}">
-
-        {{-- CAS 4 : PAGE PAR DÉFAUT (Accueil, etc.) --}}
-        @else
-            <meta property="og:type" content="website">
-            <meta property="og:title" content="Green Media Africa">
-            <meta property="og:description" content="Green Media Africa - L'actualité et les reportages en Afrique">
-            <meta property="og:image" content="{{ asset('assets/img/short-logo-green-media-white.png') }}">
-        @endif
-        {{-- ========================================================== --}}
-
-        <title><?=(isset($elmshared[0])&&!empty($elmshared[0]))?'Green Media Africa - '.$elmshared[0].' | E-mail(s) : infomondeagricole@gmail.com | Contacts : (+225) 05 75 85 95 43 / 07 07 49 84 25 - ' :' Green Media Africa -  E-mail(s) : infomondeagricole@gmail.com - Contacts : (+225) 05 75 85 95 43 / 07 07 49 84 25';?> </title>
+        @include('layouts.sections.seo')
         <link rel="icon" type="image/png" href="{{ url('assets/img/short-logo-green-media-white.png') }}">
-        <link rel="canonical" href="https://www.greenmediaafrica.ci">
         <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5336231094781905" crossorigin="anonymous"></script>
         <!-- // Shared Facebook -->
 		<!-- Bootstrap -->
