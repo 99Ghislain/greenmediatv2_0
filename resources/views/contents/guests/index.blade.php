@@ -80,7 +80,7 @@
                                         <img src="{{url('hphx/img/'.$hrh->image_article)}}" alt="{{$hrh->title_article}}" class="gm-side-img">
                                         <div class="gm-side-text">
                                             <h3 class="gm-side-title">
-                                                <span style="font-family: 'Montserrat', sans-serif;">
+                                                <span style="font-weight: 900 !important; font-family: 'Montserrat', sans-serif;">
                                                     {{Str::limit(formatTitle($hrh->title_article), 80)}}
                                                 </span>
                                             </h3>

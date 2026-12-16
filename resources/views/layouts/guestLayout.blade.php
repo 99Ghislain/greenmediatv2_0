@@ -4,15 +4,15 @@
         {{-- Begin News Template --}}
         <!-- / Tags Google Analytics -->
 	    <!-- Google tag (gtag.js) -->
-        <script async src="https://www.googletagmanager.com/gtag/js?id=G-KQY6RQ8D7P"></script>
-        <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5336231094781905" crossorigin="anonymous"></script>
-        <script>
-          window.dataLayer = window.dataLayer || [];
-          function gtag(){dataLayer.push(arguments);}
-          gtag('js', new Date());
+        <!--<script async src="https://www.googletagmanager.com/gtag/js?id=G-KQY6RQ8D7P"></script>-->
+        <!--<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5336231094781905" crossorigin="anonymous"></script>-->
+        <!--<script>-->
+        <!--  window.dataLayer = window.dataLayer || [];-->
+        <!--  function gtag(){dataLayer.push(arguments);}-->
+        <!--  gtag('js', new Date());-->
 
-          gtag('config', 'G-KQY6RQ8D7P');
-        </script>
+        <!--  gtag('config', 'G-KQY6RQ8D7P');-->
+        <!--</script>-->
 	    <!-- // Tags Google Analytics -->
     <meta charset="utf-8">
 		<meta http-equiv="X-UA-Compatible" content="IE=edge">
@@ -66,7 +66,7 @@
         <title><?=(isset($elmshared[0])&&!empty($elmshared[0]))?'Green Media Africa - '.$elmshared[0].' | E-mail(s) : infomondeagricole@gmail.com | Contacts : (+225) 05 75 85 95 43 / 07 07 49 84 25 - ' :' Green Media Africa -  E-mail(s) : infomondeagricole@gmail.com - Contacts : (+225) 05 75 85 95 43 / 07 07 49 84 25';?> </title>
         <link rel="icon" type="image/png" href="{{ url('assets/img/short-logo-green-media-white.png') }}">
         <link rel="canonical" href="https://www.greenmediaafrica.ci">
-        <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5336231094781905" crossorigin="anonymous"></script>
+        <!--<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5336231094781905" crossorigin="anonymous"></script>-->
         <!-- // Shared Facebook -->
 		<!-- Bootstrap -->
 		<link rel="stylesheet" href="{{url('assets/scripts/bootstrap/bootstrap.min.css')}}">
@@ -1178,7 +1178,7 @@ h4 {
     .gm-side-title {
         color: #000 !important;
         font-weight: 800;
-        font-size: 1.8rem;
+        font-size: 2rem;
         line-height: 1.3;
         margin-bottom: 8px;
         text-decoration: none;
@@ -2020,6 +2020,9 @@ h2 a {
         @yield('layoutContent')
         <!-- End Main News Area -->
         @include('layouts.sections.footers.guest')
+
+        {{-- Gestion des cookies Green Media Africa --}}
+@include('layouts.sections.cookies.consent')
 		
     </body>
 </html>

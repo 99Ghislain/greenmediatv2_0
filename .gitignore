@@ -21,3 +21,27 @@ yarn-error.log
 /.nova
 /.vscode
 /.zed
+
+# GREEN MEDIA - Protection des fichiers sensibles
+.env
+.env.*
+!.env.example
+*.sql
+*.sql.gz
+*.zip
+*.rar
+*.7z
+*.bak
+*.pem
+*.key
+*.log
+error_log
+auth.json
+/logdb/
+/backup/
+/backups/
+/storage/logs/
+/storage/framework/sessions/
+/storage/framework/views/
+/storage/framework/cache/
+/bootstrap/cache/*.php
