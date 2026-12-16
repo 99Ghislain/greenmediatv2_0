@@ -45,4 +45,3 @@ auth.json
 /storage/framework/views/
 /storage/framework/cache/
 /bootstrap/cache/*.php
-

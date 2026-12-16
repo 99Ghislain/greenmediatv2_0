@@ -205,7 +205,7 @@ Route::controller(GuestController::class)->group(function(){
     Route::get('/allarticles/','vallactus')->name('visitors.allactusz');
     // 
     Route::get('/actuworld/','vallwactus')->name('visitors.allwactus');
-    
+
     // Green Media Africa — Politique des cookies
 Route::view(
     '/politique-cookies',

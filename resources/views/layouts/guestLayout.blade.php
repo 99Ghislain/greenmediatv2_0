@@ -2020,7 +2020,7 @@ h2 a {
         @yield('layoutContent')
         <!-- End Main News Area -->
         @include('layouts.sections.footers.guest')
-        
+
         {{-- Gestion des cookies Green Media Africa --}}
 @include('layouts.sections.cookies.consent')
 		

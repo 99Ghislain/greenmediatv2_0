@@ -2476,7 +2476,7 @@ public function adupdatevd(Request $datupvd){
             if($datuppb->validate([  
             	'pb_id'=>'required',
             	'pb_imgfirst'=>'required',
-            	'pb_statut'=>'required',
+                'pb_statut'=>'required',
                 'pb_diffusion_tv'=>'sometimes|boolean'
              ]))
              {
