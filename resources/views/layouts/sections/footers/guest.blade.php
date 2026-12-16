@@ -7,7 +7,7 @@
                     <div class="acategory-two text-uppercase" style="font-weight: bold;">&nbsp;A Propos &nbsp; </div>
                     <div class="block-body">
                         <figure class="foot-logo">
-                            <img src="{{url('hphx/img/logo 3_0.png')}}" class="img-responsive" alt="Logo">
+                            <img src="{{url('hphx/img/logo 3_0.PNG')}}" class="img-responsive" alt="Logo">
                         </figure>
                         <p class="brand-description">
                             Green Media Africa, Presse spécialiste des questions agricoles et environnementales opère à travers des reportages, enquêtes, dossiers et interviews.
@@ -41,7 +41,7 @@
                             <strong>Email:</strong> infomondeagricole@gmail.com <br>
                             <strong>Contact :</strong>  (+225) +225 05 75 85 95 43 / 07 07 49 84 25
                         </p>
-                        <p>Recevez les news en restant connecter sur nos différents canaux :</p>
+                        <p>Recevez les actualités en restant connectés sur nos différents canaux :</p>
                         <ul class="social trp">
                             <li>
                                 <a href="https://www.facebook.com/share/17RghD6sVR/" class="facebook">
@@ -81,7 +81,7 @@
         <div class="row">
             <div class="col-md-12">
                 <div class="copyright b-content-1">
-                    Copyright 2025 Green Media Africa | Tous droits réservés | Conception et Réalisation <a href="#" style="color:#cb0719 !important" target="_blank"><img src="{{url('hphx/img/UTRA.JPEG')}}" alt="" style="width: 70px;"></a>
+                    Copyright 2025 Green Media Africa | Tous droits réservés | Conception et Réalisation <a href="#" style="color:#cb0719 !important" target="_blank"><img src="{{url('hphx/img/UTRA.jpeg')}}" alt="" style="width: 70px;"></a>
                 </div>
             </div>
         </div>

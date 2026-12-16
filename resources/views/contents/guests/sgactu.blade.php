@@ -1,7 +1,7 @@
 @extends('layouts/guestLayout')
 @section('layoutContent')
 
-<section class="single" style="margin-top: -120px; padding: 0px;">
+<section class="single" style="margin-top: -120px; padding: 0;">
     <div class="container">
         
         <div class="row mb-3">
@@ -9,7 +9,7 @@
                 <ol class="breadcrumb bg-white" style="border-radius: 5px; padding: 10px 15px; margin-bottom: 0;">
                     <li><a href="{{url('/')}}" style="color: #127319;">Accueil</a></li>
                     <li><a href="{{route('visitors.allactus',['rub' => $hcart[0]->slug_prinrub])}}" style="color: #127319;">{{$hcart[0]->slug_prinrub}}</a></li>
-                    <li class="active" style="color: #777;">&nbsp; {{Str::limit($hcart[0]->slug_article, 80)}}</li>
+                    <li class="active" style="color: #777;"> {{Str::limit($hcart[0]->slug_article, 80)}}</li>
                 </ol>
             </div>
         </div>
