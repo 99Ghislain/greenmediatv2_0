@@ -9,7 +9,7 @@ class SeoHeadTest extends TestCase
 {
     private function renderHead(string $uri, array $data = []): string
     {
-        config(['seo.canonical_origin' => 'https://greenmediaafrica.com']);
+        config(['seo.canonical_origin' => 'https://www.greenmediaafrica.ci']);
         $request = Request::create($uri, 'GET');
         $this->app->instance('request', $request);
         $this->app['url']->setRequest($request);
@@ -31,7 +31,7 @@ class SeoHeadTest extends TestCase
         ]);
 
         $this->assertStringContainsString('<title>Agriculture &amp; climat | Green Media Africa</title>', $html);
-        $this->assertStringContainsString('rel="canonical" href="https://greenmediaafrica.com/agriculture/article-test/42"', $html);
+        $this->assertStringContainsString('rel="canonical" href="https://www.greenmediaafrica.ci/agriculture/article-test/42"', $html);
         $this->assertStringContainsString('name="description" content="Une description utile."', $html);
         $this->assertStringNotContainsString('utm_source', $html);
         $this->assertSame(1, substr_count($html, 'rel="canonical"'));
@@ -42,26 +42,26 @@ class SeoHeadTest extends TestCase
         $html = $this->renderHead('/green-media-africa-tv/video/7', [
             'video' => (object) ['id_video' => 7, 'title_video' => 'Reportage test'],
         ]);
-        $this->assertStringContainsString('rel="canonical" href="https://greenmediaafrica.com/green-media-africa-tv/video/7"', $html);
+        $this->assertStringContainsString('rel="canonical" href="https://www.greenmediaafrica.ci/green-media-africa-tv/video/7"', $html);
         $this->assertStringContainsString('property="og:type" content="video.other"', $html);
     }
 
     public function test_home_alias_is_canonicalized_to_homepage(): void
     {
         $html = $this->renderHead('/home');
-        $this->assertStringContainsString('rel="canonical" href="https://greenmediaafrica.com/"', $html);
+        $this->assertStringContainsString('rel="canonical" href="https://www.greenmediaafrica.ci/"', $html);
     }
 
     public function test_category_alias_points_to_article_listing(): void
     {
         $html = $this->renderHead('/category');
-        $this->assertStringContainsString('rel="canonical" href="https://greenmediaafrica.com/green-media-africa-tv"', $html);
+        $this->assertStringContainsString('rel="canonical" href="https://www.greenmediaafrica.ci/green-media-africa-tv"', $html);
     }
 
     public function test_listing_pagination_keeps_its_page_number(): void
     {
         $html = $this->renderHead('/agriculture?page=2');
-        $this->assertStringContainsString('rel="canonical" href="https://greenmediaafrica.com/agriculture?page=2"', $html);
+        $this->assertStringContainsString('rel="canonical" href="https://www.greenmediaafrica.ci/agriculture?page=2"', $html);
     }
 
     public function test_internal_search_is_not_indexed(): void
