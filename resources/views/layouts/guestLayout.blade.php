@@ -17,55 +17,79 @@
     <meta charset="utf-8">
 		<meta http-equiv="X-UA-Compatible" content="IE=edge">
 		<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
-		<meta name="author" content="Phoenix Multimédia & Pro">
-		<meta name="keyword" content="Actualité, Buzz, People, Agriculture et News">
-
-        {{-- ========================================================== --}}
-        {{-- BLOC OPEN GRAPH UNIQUE ET PROPRE (SANS DOUBLONS)          --}}
-        {{-- ========================================================== --}}
-        <meta property="og:url" content="{{ url()->current() }}">
-
-        {{-- CAS 1 : SI C'EST UN ARTICLE ($hcart) --}}
-        @if(isset($hcart) && count($hcart) > 0)
-            <meta property="og:type" content="article">
-            <meta property="og:title" content="{{ $hcart[0]->title_article }}">
-            <meta property="og:description" content="{{ isset($hcart[0]->desc_article) ? strip_tags(Str::limit($hcart[0]->desc_article, 150)) : 'Lire cet article sur Green Media TV' }}">
-            @if(!empty($hcart[0]->image_article))
-                <meta property="og:image" content="{{ asset('hphx/img/'.$hcart[0]->image_article) }}">
-            @else
-                <meta property="og:image" content="{{ asset('assets/img/short-logo-green-media-white.png') }}">
-            @endif
-
-        {{-- CAS 2 : SI C'EST UNE VIDÉO ($video) --}}
-        @elseif(isset($video))
-            <meta property="og:type" content="video.other">
-            <meta property="og:title" content="{{ formatTitle($video->title_video) }}">
-            <meta property="og:description" content="{{ isset($video->desc_video) ? strip_tags(Str::limit($video->desc_video, 150)) : 'Regardez ce reportage sur Green Media TV.' }}">
-            @if(!empty($video->image_video))
-                <meta property="og:image" content="{{ asset('hphx/img/' . $video->image_video) }}">
-            @else
-                <meta property="og:image" content="{{ asset('assets/img/short-logo-green-media-white.png') }}">
-            @endif
-
-        {{-- CAS 3 : SI $elmshared EST UTILISÉ --}}
-        @elseif(isset($elmshared) && !empty($elmshared))
-            <meta property="og:type" content="website">
-            <meta property="og:title" content="{{ $elmshared[0] }}">
-            <meta property="og:description" content="{{ $elmshared[1] }}">
-            <meta property="og:image" content="{{ isset($elmshared[2]) ? url('hphx/img/'.$elmshared[2]) : url('hphx/img/short-logo-green-media-white.png') }}">
-
-        {{-- CAS 4 : PAGE PAR DÉFAUT (Accueil, etc.) --}}
+        @php
+            $seoPlain = static function ($value) {
+                return trim(preg_replace('/\s+/u', ' ', html_entity_decode(strip_tags((string) $value), ENT_QUOTES | ENT_HTML5, 'UTF-8')) ?? '');
+            };
+            $seoBrand = 'Green Media Africa';
+            $seoDefault = "L’actualité agricole, environnementale et les reportages en Afrique.";
+            $seoHeadline = $seoBrand;
+            $seoDescription = $seoDefault;
+            $seoImage = asset('assets/img/short-logo-green-media-white.png');
+            $seoType = 'website';
+            $seoPath = trim(request()->path(), '/');
+            $seoIsSearch = request()->has('q') || $seoPath === 'recherche';
+            if (isset($hcart) && count($hcart) > 0) {
+                $seoArticle = $hcart[0];
+                $seoHeadline = $seoPlain($seoArticle->title_article ?? '') ?: $seoBrand;
+                $seoDescription = $seoPlain($seoArticle->desc_article ?? '') ?: $seoDefault;
+                $seoType = 'article';
+                $seoPath = trim(route('visitors.sgactu', [
+                    'rub' => $seoArticle->slug_prinrub,
+                    'slug' => $seoArticle->slug_article,
+                    'ip' => $seoArticle->id_article,
+                ], false), '/');
+                if (!empty($seoArticle->image_article)) {
+                    $seoImage = asset('hphx/img/'.$seoArticle->image_article);
+                }
+            } elseif (isset($video)) {
+                $seoHeadline = $seoPlain($video->title_video ?? '') ?: $seoBrand;
+                $seoDescription = $seoPlain($video->desc_video ?? '') ?: 'Découvrez ce reportage sur Green Media Africa.';
+                $seoType = 'video.other';
+                $seoPath = trim(route('visitors.showvideo', ['id' => $video->id_video], false), '/');
+                if (!empty($video->image_video)) {
+                    $seoImage = asset('hphx/img/'.$video->image_video);
+                }
+            } elseif (isset($elmshared[0]) && !empty($elmshared[0])) {
+                $seoHeadline = $seoPlain($elmshared[0]) ?: $seoBrand;
+                $seoDescription = $seoPlain($elmshared[1] ?? '') ?: $seoDefault;
+                if (!empty($elmshared[2])) {
+                    $seoImage = asset('hphx/img/'.$elmshared[2]);
+                }
+            } elseif ($seoPath === 'green-media-africa-tv') {
+                $seoHeadline = 'Articles et actualités';
+            } elseif (!in_array($seoPath, ['', 'home', 'category'], true) && !empty($onglet)) {
+                $seoHeadline = $seoPlain($onglet) ?: $seoBrand;
+            }
+            if (in_array($seoPath, ['home', 'category'], true)) {
+                $seoPath = '';
+            }
+            $seoCanonical = rtrim(config('seo.canonical_origin', config('app.url')), '/').'/'.$seoPath;
+            $seoPage = request()->query('page');
+            if ($seoType === 'website' && is_scalar($seoPage) && ctype_digit((string) $seoPage) && (int) $seoPage > 1) {
+                $seoCanonical .= '?page='.(int) $seoPage;
+            }
+            $seoTitle = $seoHeadline === $seoBrand ? $seoBrand.' | Actualités et reportages' : $seoHeadline.' | '.$seoBrand;
+            $seoDescription = \Illuminate\Support\Str::limit($seoDescription, 160, '…');
+        @endphp
+        <title>{{ $seoTitle }}</title>
+        <meta name="description" content="{{ $seoDescription }}">
+        @if($seoIsSearch)
+            <meta name="robots" content="noindex,follow">
         @else
-            <meta property="og:type" content="website">
-            <meta property="og:title" content="Green Media Africa">
-            <meta property="og:description" content="Green Media Africa - L'actualité et les reportages en Afrique">
-            <meta property="og:image" content="{{ asset('assets/img/short-logo-green-media-white.png') }}">
+            <link rel="canonical" href="{{ $seoCanonical }}">
         @endif
-        {{-- ========================================================== --}}
-
-        <title><?=(isset($elmshared[0])&&!empty($elmshared[0]))?'Green Media Africa - '.$elmshared[0].' | E-mail(s) : infomondeagricole@gmail.com | Contacts : (+225) 05 75 85 95 43 / 07 07 49 84 25 - ' :' Green Media Africa -  E-mail(s) : infomondeagricole@gmail.com - Contacts : (+225) 05 75 85 95 43 / 07 07 49 84 25';?> </title>
+        <meta property="og:site_name" content="{{ $seoBrand }}">
+        <meta property="og:url" content="{{ $seoCanonical }}">
+        <meta property="og:type" content="{{ $seoType }}">
+        <meta property="og:title" content="{{ $seoHeadline }}">
+        <meta property="og:description" content="{{ $seoDescription }}">
+        <meta property="og:image" content="{{ $seoImage }}">
+        <meta name="twitter:card" content="summary_large_image">
+        <meta name="twitter:title" content="{{ $seoHeadline }}">
+        <meta name="twitter:description" content="{{ $seoDescription }}">
+        <meta name="twitter:image" content="{{ $seoImage }}">
         <link rel="icon" type="image/png" href="{{ url('assets/img/short-logo-green-media-white.png') }}">
-        <link rel="canonical" href="https://www.greenmediaafrica.ci">
         <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5336231094781905" crossorigin="anonymous"></script>
         <!-- // Shared Facebook -->
 		<!-- Bootstrap -->
